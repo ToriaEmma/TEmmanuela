@@ -27,6 +27,7 @@ type Project = {
 export const projects: Project[] = [
   { name: "Vintage", year: "2026", desc: "Marketplace vintage & identité de marque", descEn: "Vintage marketplace & brand identity", href: "/vintage", image: "/REVOLU/big vintagd.webp", category: "brand" },
   { name: "Cats", year: "2026", desc: "Identité de marque illustrée", descEn: "Illustrated brand identity", href: "/cats", image: "/optimized/cats-card.webp", category: "brand" },
+  { name: "La Maison Cadran", year: "2026", desc: "Montres & accessoires : identité & campagne", descEn: "Watches & accessories: identity & campaign", href: "/maison-cadran", image: "/maison-cadran/cover.webp", category: "brand" },
   { name: "Score", year: "2026", desc: "Site web événementiel", descEn: "Event website", href: "https://score-blond-six.vercel.app", image: "/site%20/score-preview.webp", category: "website" },
   { name: "Secure Tutor", year: "2026", desc: "Identité, goodies & textile", descEn: "Identity, merchandise & apparel", href: "/secure-tutor", image: "/REVOLU/big secure.webp", category: "brand" },
   { name: "Gummy", year: "2026", desc: "Univers de marque gourmand", descEn: "Playful candy brand world", href: "/gummy", image: "/newbig.webp", category: "brand" },

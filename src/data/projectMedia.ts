@@ -65,6 +65,16 @@ export const projectMedia: Record<string, ProjectMedia> = {
     ],
   },
 
+  "La Maison Cadran": {
+    categories: [{ icon: ICON.brand, label: "Brand Design" }],
+    blocks: [
+      { presentation: "logos", title: "Concept & identité", titleEn: "Concept & identity", grid: 3, mobileGrid: 1, images: ["logo-brun", "logo-olive", "monogramme"].map((n) => `/maison-cadran/${n}.webp`) },
+      { title: "Couleurs", titleEn: "Colours", grid: 1, mobileGrid: 1, images: ["/maison-cadran/palette.webp"] },
+      { title: "Sacs, textile & papeterie", titleEn: "Bags, apparel & stationery", grid: 2, mobileGrid: 1, images: ["sac-olive", "sac-creme", "t-shirts", "cartes"].map((n) => `/maison-cadran/${n}.webp`) },
+      { title: "Campagne", titleEn: "Campaign", grid: 2, mobileGrid: 1, images: ["campagne", "robe-sac", "mains-sac", "chaise-sac"].map((n) => `/maison-cadran/${n}.webp`) },
+    ],
+  },
+
   Cats: {
     categories: [{ icon: ICON.brand, label: "Brand Design" }],
     blocks: [
