@@ -242,6 +242,21 @@ const ProjectsRibbon = ({ cards }: { cards: RibbonCard[] }) => {
     const loader = new THREE.TextureLoader();
     const items: Item[] = [];
 
+    // Le ruban ne se redessine qu'au defilement. Sans ceci, une image arrivee
+    // apres le premier rendu restait invisible (carte grise) jusqu'au premier
+    // coup de molette. On redemande donc une image, une seule par frame.
+    let redrawPending = false;
+    let disposed = false;
+    const redraw = () => {
+      if (redrawPending || disposed) return;
+      redrawPending = true;
+      requestAnimationFrame(() => {
+        redrawPending = false;
+        if (disposed || !glRef.current) return;
+        syncGL(scroll.current.t - scroll.current.a);
+      });
+    };
+
     const articles = Array.from(track.children) as HTMLElement[];
 
     articles.forEach((el) => {
@@ -288,7 +303,7 @@ const ProjectsRibbon = ({ cards }: { cards: RibbonCard[] }) => {
 
       // La plaque est deja peignable : la carte monte a pleine opacite des
       // le montage, sans attendre le reseau. Seule la photo se fond ensuite.
-      gsap.to(material.uniforms.u_alpha, { value: 1, duration: 0.4, ease: "power1.out" });
+      gsap.to(material.uniforms.u_alpha, { value: 1, duration: 0.4, ease: "power1.out", onUpdate: redraw });
 
       const mesh = new THREE.Mesh(geometry, material);
       mesh.frustumCulled = false;
@@ -314,6 +329,7 @@ const ProjectsRibbon = ({ cards }: { cards: RibbonCard[] }) => {
           // u_alpha est deja anime au montage : la carte est opaque, il n'y a
           // plus rien a fondre ici.
           material.uniforms.u_hasTexture.value = 1;
+          redraw();
         });
       }
 
@@ -475,6 +491,7 @@ const ProjectsRibbon = ({ cards }: { cards: RibbonCard[] }) => {
     window.addEventListener("resize", onResize);
 
     return () => {
+      disposed = true;
       observer.disconnect();
       window.removeEventListener("resize", onResize);
       for (const item of items) {
