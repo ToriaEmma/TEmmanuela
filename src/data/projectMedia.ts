@@ -147,6 +147,14 @@ export const projectMedia: Record<string, ProjectMedia> = {
       { grid: 3, mobileGrid: 1, images: Array.from({ length: 14 }, (_, i) => `/shella/${i + 1}.webp`) },
     ],
   },
+  Colihub: {
+    categories: [{ icon: ICON.uiux, label: "UI/UX" }],
+    // La couverture est une planche de trois ecrans deja presents plus bas.
+    skipCover: true,
+    blocks: [
+      { grid: 3, mobileGrid: 1, images: Array.from({ length: 12 }, (_, i) => `/colihub/${i + 1}.webp`) },
+    ],
+  },
   "Secure Tutor App": {
     categories: [{ icon: ICON.uiux, label: "UI/UX" }],
     blocks: [

@@ -38,6 +38,7 @@ export const projects: Project[] = [
   { name: "Tekbot", year: "2025", desc: "Plateforme d'apprentissage robotique", descEn: "Robotics learning platform", href: "/tekbot", image: "/thumbs/tekbot.webp", category: "uiux" },
   { name: "Dogs", year: "2026", desc: "Identité de marque illustrée", descEn: "Illustrated brand identity", href: "/dogs", image: "/optimized/dogs-card.webp", category: "brand" },
   { name: "Shella", year: "2026", desc: "App de couture sur mesure & paiement mobile", descEn: "Made-to-measure tailoring app & mobile payment", href: "/shella", image: "/shella/cover.webp", category: "uiux" },
+  { name: "Colihub", year: "2026", desc: "App d'envoi de colis entre particuliers", descEn: "Peer-to-peer parcel delivery app", href: "/colihub", image: "/colihub/cover.webp", category: "uiux" },
   { name: "ArbitraChain", year: "2025", desc: "Plateforme d'arbitrage numérique", descEn: "Digital arbitration platform", href: "/arbitrachain", image: "/thumbs/arbitrachain.webp", category: "uiux" },
 ];
 
