@@ -244,13 +244,14 @@ export const projectMedia: Record<string, ProjectMedia> = {
   },
 
   ZEM: {
-    categories: [{ icon: ICON.web, label: "Site Web" }],
+    categories: [{ icon: ICON.uiux, label: "UI/UX" }],
+    // La couverture est une planche de trois ecrans deja presents plus bas.
+    skipCover: true,
     blocks: [
-      // La 1re capture sert aussi de banniere : elle reste dans la planche,
-      // la couverture ne la remplace pas.
-      { grid: 1, mobileGrid: 1, images: [2, 3, 4].map((i) => `/works-modal/zem2.0/${i}.webp`) },
+      { grid: 3, mobileGrid: 1, images: Array.from({ length: 12 }, (_, i) => `/zem/${i + 1}.webp`) },
     ],
   },
+
 };
 
 export default projectMedia;

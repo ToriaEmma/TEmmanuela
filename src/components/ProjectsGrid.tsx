@@ -33,7 +33,7 @@ export const projects: Project[] = [
   { name: "Gummy", year: "2026", desc: "Univers de marque gourmand", descEn: "Playful candy brand world", href: "/gummy", image: "/newbig.webp", category: "brand" },
   { name: "Vennis Tenis Club", year: "2026", desc: "Identité de club sportif", descEn: "Sports club identity", href: "/vennis", image: "/REVOLU/big venis.webp", category: "brand" },
   { name: "MEB", year: "2026", desc: "Plateforme web complète", descEn: "Complete web platform", href: "https://meb-beta.vercel.app", image: "/works-modal/meb/2.webp", category: "website" },
-  { name: "ZEM", year: "2026", desc: "Expérience digitale à fort contraste", descEn: "High-contrast digital experience", href: "https://zem2-0.vercel.app", image: "/works-modal/zem2.0/1.webp", category: "website" },
+  { name: "ZEM", year: "2026", desc: "App de covoiturage & gares du Bénin", descEn: "Ride-sharing & bus stations app for Benin", href: "/zem", image: "/zem/cover.webp", category: "uiux" },
   { name: "Snaki", year: "2026", desc: "Bubble tea : identité & boutique en ligne", descEn: "Bubble tea: brand & online store", href: "https://snakibuble.vercel.app", image: "/works-modal/snaki/2.webp", category: "website" },
   { name: "Melo", year: "2026", desc: "Infusions : identité & boutique en ligne", descEn: "Infusions: brand & online store", href: "https://melo-weld.vercel.app", image: "/works-modal/melo/4.webp", category: "website" },
   { name: "Tekbot", year: "2025", desc: "Plateforme d'apprentissage robotique", descEn: "Robotics learning platform", href: "/tekbot", image: "/thumbs/tekbot.webp", category: "uiux" },

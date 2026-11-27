@@ -38,7 +38,7 @@ const projectIndex: Array<{ name: string; expertise: string; team: string; year:
   { name: "MEB", expertise: "Site Web", team: "Emmanuela", year: "2026", href: "https://meb-beta.vercel.app" },
   { name: "Full Bridge", expertise: "Site Web", team: "Emmanuela", year: "2026", href: "https://fullbridgedigital.com" },
   { name: "Secure Tutor App", expertise: "UI/UX", team: "Emmanuela", year: "2026", href: "/secure-tutor-app" },
-  { name: "ZEM", expertise: "Site Web", team: "Emmanuela", year: "2026", href: "https://zem2-0.vercel.app" },
+  { name: "ZEM", expertise: "UI/UX", team: "Emmanuela", year: "2026", href: "/zem" },
   { name: "Tekbot", expertise: "UI/UX", team: "Emmanuela", year: "2025", href: "/tekbot" },
   { name: "Dogs", expertise: "Brand Design", team: "Emmanuela", year: "2026", href: "/dogs" },
   { name: "ArbitraChain", expertise: "UI/UX", team: "Emmanuela", year: "2025", href: "/arbitrachain" },
@@ -232,7 +232,7 @@ const Features = ({ showAllSiteProjects = false, activeFilter = "all", showProje
           {showAllSiteProjects && !stopAfterVennis && activeFilter === "all" && <BentoTilt className="feature-card-frame col-span-1"><BentoCard src="/site%20/rhode.webp" title="Rhode" onClick={() => navigateTo("/rhode")} /></BentoTilt>}
           {showAllSiteProjects && !stopAfterVennis && <BentoTilt className={`feature-card-frame ${cardSpan("MEB", "col-span-1 md:col-span-2")} ${isVisible("MEB") ? "" : "hidden"}`}><BentoCard src={siteSvgGroups.meb[0].src} mobileSrc="/site%20/tmeb.webp" title="MEB" onClick={() => navigateTo("https://meb-beta.vercel.app")} /></BentoTilt>}
           {showAllSiteProjects && !stopAfterVennis && <BentoTilt className={`feature-card-frame ${cardSpan("Secure Tutor App", "col-span-1 md:col-span-2")} ${activeFilter === "uiux" ? "order-2" : ""} ${isVisible("Secure Tutor App") ? "" : "hidden"}`}><BentoCard src="/REVOLU/big secure.webp" title="Secure Tutor App" onClick={() => navigateTo("/secure-tutor-app")} /></BentoTilt>}
-          {showAllSiteProjects && !stopAfterVennis && <BentoTilt className={`feature-card-frame ${cardSpan("ZEM", "col-span-1")} ${isVisible("ZEM") ? "" : "hidden"}`}><BentoCard src="/site%20/Zem2.0.webp" imageClassName="!object-contain p-[14%]" backgroundClassName="bg-[#0D2F61]" title="ZEM" onClick={() => navigateTo("https://zem2-0.vercel.app")} /></BentoTilt>}
+          {showAllSiteProjects && !stopAfterVennis && <BentoTilt className={`feature-card-frame ${cardSpan("ZEM", "col-span-1")} ${isVisible("ZEM") ? "" : "hidden"}`}><BentoCard src="/site%20/Zem2.0.webp" imageClassName="!object-contain p-[14%]" backgroundClassName="bg-[#0D2F61]" title="ZEM" onClick={() => navigateTo("/zem")} /></BentoTilt>}
           {showAllSiteProjects && !stopAfterVennis && <BentoTilt className={`feature-card-frame ${cardSpan("Tekbot", "col-span-1")} ${activeFilter === "uiux" ? "order-1" : ""} ${isVisible("Tekbot") ? "" : "hidden"}`}><BentoCard src="/site%20/logo.webp" imageClassName="!object-contain p-[18%]" backgroundClassName="bg-[#0D2F61]" title="Tekbot" onClick={() => navigateTo("/tekbot")} /></BentoTilt>}
           {showAllSiteProjects && !stopAfterVennis && <BentoTilt className={`feature-card-frame ${cardSpan("ArbitraChain", "col-span-1 md:col-span-2")} ${activeFilter === "uiux" ? "order-3" : ""} ${isVisible("ArbitraChain") ? "" : "hidden"}`}><BentoCard src="/thumbs/arbitrachain.webp" imageClassName="object-top" title="ArbitraChain" onClick={() => navigateTo("/arbitrachain")} /></BentoTilt>}
         </div>

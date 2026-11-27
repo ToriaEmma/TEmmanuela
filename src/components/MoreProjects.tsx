@@ -10,7 +10,7 @@ const projects = [
   { name: "Gummy", expertise: "Brand Design", team: "Emmanuela", year: "2026", href: "/gummy", image: "/REVOLU/big gummy.webp" },
   { name: "Vennis Tenis Club", expertise: "Brand Design", team: "Emmanuela", year: "2026", href: "/vennis", image: "/optimized/vennis-card.webp" },
   { name: "MEB", expertise: "Site Web", team: "Emmanuela", year: "2026", href: "https://meb-beta.vercel.app", image: "/site%20/meb1.svg" },
-  { name: "ZEM", expertise: "Site Web", team: "Emmanuela", year: "2026", href: "https://zem2-0.vercel.app", image: "/site%20/Zem2.0.webp" },
+  { name: "ZEM", expertise: "UI/UX", team: "Emmanuela", year: "2026", href: "/zem", image: "/zem/cover.webp" },
   { name: "Tekbot", expertise: "UI/UX", team: "Emmanuela", year: "2025", href: "/tekbot", image: "/site%20/logo.webp" },
   { name: "Dogs", expertise: "Brand Design", team: "Emmanuela", year: "2026", href: "/dogs", image: "/optimized/dogs-card.webp" },
   { name: "ArbitraChain", expertise: "UI/UX", team: "Emmanuela", year: "2025", href: "/arbitrachain", image: "/thumbs/arbitrachain.webp" },
