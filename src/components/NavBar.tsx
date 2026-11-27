@@ -139,7 +139,7 @@ const NavBar = () => {
           <button type="button" onClick={openArchive} className="mobile-menu-link">ARCHIVE</button>
           <button type="button" onClick={() => navigateTo("/vibe-check")} className="mobile-menu-link">VIBE-CHECK</button>
           <button type="button" onClick={() => navigateTo("/contact")} className="mobile-menu-link">CONTACT</button>
-          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="mobile-menu-link">LINKEDIN</a>
+          <a href="https://www.linkedin.com/in/emmanuela-todedji-b6937b303" target="_blank" rel="noreferrer" className="mobile-menu-link">LINKEDIN</a>
         </nav>
 
         <div className="absolute bottom-10 left-5 text-sm uppercase leading-relaxed">
@@ -176,7 +176,7 @@ const NavBar = () => {
                 Contact
                 <img src="/runner.gif" alt="" aria-hidden="true" className="h-4 w-4 object-contain [image-rendering:pixelated]" />
               </a>
-              <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="nav-hover-btn hidden 2xl:block">LinkedIn</a>
+              <a href="https://www.linkedin.com/in/emmanuela-todedji-b6937b303" target="_blank" rel="noreferrer" className="nav-hover-btn hidden 2xl:block">LinkedIn</a>
             </div>
             <div className="ml-2 scale-75 text-blue-50 sm:ml-4 sm:scale-100"><LanguageToggle /></div>
             <button onClick={toggleAudio} className="ml-3 flex items-center gap-1 p-1 xl:ml-6">
