@@ -144,7 +144,9 @@ export const projectMedia: Record<string, ProjectMedia> = {
       // par rangees de trois. Les couper en cinq blocs inserait le
       // space-y-20 des sections toutes les trois images -- un grand vide
       // tous les trois ecrans en mobile, ou mobileGrid vaut 1.
-      { grid: 3, mobileGrid: 1, images: Array.from({ length: 14 }, (_, i) => `/shella/${i + 1}.webp`) },
+      // Ordre du parcours : accueil, commandes, paiement, rendez-vous,
+      // messages, compte, puis l'espace atelier (mesures).
+      { grid: 3, mobileGrid: 1, images: ["/shella/8.webp", "/shella/9.webp", "/shella/10.webp", "/shella/13.webp", "/shella/14.webp", "/shella/11.webp", "/shella/1.webp", "/shella/12.webp", "/shella/7.webp", "/shella/3.webp", "/shella/2.webp", "/shella/4.webp", "/shella/5.webp", "/shella/6.webp"] },
     ],
   },
   Colihub: {
