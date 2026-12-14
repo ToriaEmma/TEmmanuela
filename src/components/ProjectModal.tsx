@@ -301,7 +301,8 @@ const ProjectModal = ({ project, onClose }: Props) => {
             {!WEB_PROJECTS.has(project.name) && (
               <section className="w-full overflow-hidden bg-white">
                 <img
-                  loading="lazy"
+                  loading="eager"
+                  fetchPriority="high"
                   decoding="async"
                   src={project.image}
                   alt={project.name}
@@ -410,7 +411,8 @@ const ProjectModal = ({ project, onClose }: Props) => {
                             <img
                               src={src}
                               alt={block.logoVariants ? `${project.name} — logo ${["original", "blanc", "noir"][imageIndex]}` : `${project.name} — visuel ${imageIndex + 1}`}
-                              loading="lazy"
+                              loading={i === 0 ? "eager" : "lazy"}
+                              fetchPriority={i === 0 ? "high" : "auto"}
                               decoding="async"
                               className="block h-auto w-full"
                               onLoad={() => ScrollTrigger.refresh()}

@@ -151,10 +151,15 @@ const ProjectsGrid = ({ activeFilter = "all" }: { activeFilter?: ProjectFilter }
   //
   // Plus de barre de chargement : on ne compte donc plus les arrivees, on
   // se contente de lancer les telechargements pour remplir le cache.
+  //
+  // Arrivee par un lien vers un projet (?p=) : sa fiche s'ouvre par-dessus le
+  // ruban. Les couvertures passent alors en priorite basse pour ne pas
+  // doubler les visuels de la fiche, seuls visibles a l'ecran.
   useEffect(() => {
+    const projectOpenOnArrival = new URLSearchParams(window.location.search).has("p");
     const imgs = cards.map((card) => {
       const img = new Image();
-      img.fetchPriority = "high";
+      img.fetchPriority = projectOpenOnArrival ? "low" : "high";
       img.src = card.image;
       return img;
     });

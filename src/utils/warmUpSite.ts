@@ -24,11 +24,12 @@ const heroAssets = () => [
   "/line.svg",
 ];
 
-const preloadImage = (href: string) => {
+const preloadImage = (href: string, priority: "high" | "auto" = "auto") => {
   if (document.head.querySelector(`link[rel="preload"][href="${href}"]`)) return;
   const link = document.createElement("link");
   link.rel = "preload";
   link.as = "image";
+  link.fetchPriority = priority;
   link.href = href;
   document.head.appendChild(link);
 };
@@ -57,9 +58,9 @@ const warmUpProjects = () => {
   void Promise.all([import("../components/ProjectsGrid"), import("../data/projectMedia")])
     .then(([grid, media]) => {
       const cover = grid.projects.find((p) => p.name === name)?.image;
-      if (cover) preloadImage(cover);
+      if (cover) preloadImage(cover, "high");
       const blocks = media.default[name]?.blocks ?? [];
-      blocks.flatMap((b) => b.images).slice(0, 6).forEach(preloadImage);
+      blocks.flatMap((b) => b.images).slice(0, 6).forEach((src) => preloadImage(src, "high"));
     })
     .catch(() => undefined);
 };
