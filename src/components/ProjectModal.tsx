@@ -396,7 +396,7 @@ const ProjectModal = ({ project, onClose }: Props) => {
                         </div>
                       )}
                       <div
-                        className={`project-image-group grid w-full gap-3 ${block.presentation ? `project-image-group--${block.presentation}` : block.grid > 1 ? "project-image-group--paired" : ""}`}
+                        className={`project-image-group grid w-full gap-3 ${block.presentation === "compact-logos" ? "project-image-group--logos project-image-group--compact-logos" : block.presentation ? `project-image-group--${block.presentation}` : block.grid > 1 ? "project-image-group--paired" : ""}`}
                         style={{
                           gridTemplateColumns: `repeat(${narrow ? block.mobileGrid : block.grid}, 1fr)`,
                         }}
