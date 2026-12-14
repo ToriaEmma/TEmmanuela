@@ -75,6 +75,24 @@ export const projectMedia: Record<string, ProjectMedia> = {
     ],
   },
 
+  Slay: {
+    categories: [{ icon: ICON.brand, label: "Brand Design" }],
+    blocks: [
+      { presentation: "logos", title: "Concept & identité", titleEn: "Concept & identity", grid: 2, mobileGrid: 1, images: [1, 2, 3, 4].map((i) => `/slay/logo-${i}.webp`) },
+      { title: "Gamme & packaging", titleEn: "Range & packaging", grid: 2, mobileGrid: 1, images: [1, 4, 2, 6, 5, 7].map((i) => `/slay/${i}.webp`) },
+      { title: "Campagne", titleEn: "Campaign", grid: 2, mobileGrid: 1, images: [8, 9, 10, 3].map((i) => `/slay/${i}.webp`) },
+    ],
+  },
+
+  Miette: {
+    categories: [{ icon: ICON.brand, label: "Brand Design" }],
+    blocks: [
+      { presentation: "logos", title: "Concept & identité", titleEn: "Concept & identity", grid: 2, mobileGrid: 1, images: ["logo-rouge", "logo-creme"].map((n) => `/miette/${n}.webp`) },
+      { title: "Sacs", titleEn: "Bags", grid: 2, mobileGrid: 1, images: ["sac-1", "sac-2", "sac-3", "sac-4"].map((n) => `/miette/${n}.webp`) },
+      { title: "Boîtes & sac porté", titleEn: "Boxes & bag in use", grid: 3, mobileGrid: 1, images: ["boite-creme", "boite-rouge", "sac-porte"].map((n) => `/miette/${n}.webp`) },
+    ],
+  },
+
   Cats: {
     categories: [{ icon: ICON.brand, label: "Brand Design" }],
     blocks: [
