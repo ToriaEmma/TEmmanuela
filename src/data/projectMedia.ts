@@ -80,7 +80,7 @@ export const projectMedia: Record<string, ProjectMedia> = {
   Slay: {
     categories: [{ icon: ICON.brand, label: "Brand Design" }],
     blocks: [
-      { presentation: "compact-logos", title: "Concept & identité", titleEn: "Concept & identity", grid: 2, mobileGrid: 1, images: [1, 2, 3, 4].map((i) => `/slay/logo-${i}.webp`) },
+      { presentation: "logos", title: "Concept & identité", titleEn: "Concept & identity", grid: 3, mobileGrid: 1, images: [1, 2, 4].map((i) => `/slay/logo-${i}.webp`) },
       { title: "Gamme & packaging", titleEn: "Range & packaging", grid: 2, mobileGrid: 1, images: [1, 4, 2, 7, 5, 6].map((i) => `/slay/${i}.webp`) },
       { title: "Campagne", titleEn: "Campaign", grid: 2, mobileGrid: 1, images: [8, 9, 10, 3].map((i) => `/slay/${i}.webp`) },
     ],
