@@ -7,7 +7,10 @@ import { warmUpSite } from "./utils/warmUpSite";
 // poids dans le bundle de l'accueil, d'ou la lenteur a l'ouverture.
 const AboutPage = lazy(() => import("./components/AboutPage"));
 const VibeCheckPage = lazy(() => import("./components/VibeCheckPage"));
-const ProjectsPage = lazy(() => import("./components/ProjectsPage"));
+// Prechargee pendant le loader quand on arrive directement sur /projects
+// (lien partage vers un projet) : voir warmUpSite.
+const loadProjectsPage = () => import("./components/ProjectsPage");
+const ProjectsPage = lazy(loadProjectsPage);
 const ContactPage = lazy(() => import("./components/ContactPage"));
 const SvgProjectPage = lazy(() => import("./components/SvgProjectPage"));
 const VintageProject = lazy(() => import("./components/VintageProject"));
@@ -150,7 +153,10 @@ function App() {
   }, []);
 
   // Pendant l'animation du loader : code de l'accueil et visuels du hero.
-  useEffect(() => warmUpSite(window.location.pathname === "/" ? loadHomePage : undefined), []);
+  useEffect(() => {
+    const path = window.location.pathname;
+    return warmUpSite(path === "/" ? loadHomePage : path === "/projects" ? loadProjectsPage : undefined);
+  }, []);
   const [, setLocationKey] = useState(() => `${window.location.pathname}${window.location.search}${window.location.hash}`);
 
   useEffect(() => {

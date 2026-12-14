@@ -46,6 +46,24 @@ const preloadFont = (href: string) => {
   document.head.appendChild(link);
 };
 
+/** Arrivee directe sur /projects (lien partage, souvent ?p=<projet>) : le ruban
+    (three.js) et, pour un projet ouvert d'office, sa couverture et ses
+    premiers visuels. Sans cela, rien de tout ca ne partait avant la fin du
+    loader, et les images arrivaient plusieurs secondes apres. */
+const warmUpProjects = () => {
+  void import("../components/ProjectsRibbon").catch(() => undefined);
+  const name = new URLSearchParams(window.location.search).get("p");
+  if (!name) return;
+  void Promise.all([import("../components/ProjectsGrid"), import("../data/projectMedia")])
+    .then(([grid, media]) => {
+      const cover = grid.projects.find((p) => p.name === name)?.image;
+      if (cover) preloadImage(cover);
+      const blocks = media.default[name]?.blocks ?? [];
+      blocks.flatMap((b) => b.images).slice(0, 6).forEach(preloadImage);
+    })
+    .catch(() => undefined);
+};
+
 /** Lance le prechargement une fois la premiere image du loader affichee.
     `loadPage` charge le chunk de la page courante (l'accueil). */
 export const warmUpSite = (loadPage?: () => Promise<unknown>) => {
@@ -63,6 +81,7 @@ export const warmUpSite = (loadPage?: () => Promise<unknown>) => {
       // le loader au lieu d'attendre le montage du hero.
       void import("../components/Flower3D").catch(() => undefined);
     }
+    if (window.location.pathname === "/projects") warmUpProjects();
   };
 
   // Apres le chargement de la page ET deux frames (le loader a peint), avec un
