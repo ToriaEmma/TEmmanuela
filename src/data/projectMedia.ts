@@ -70,8 +70,8 @@ export const projectMedia: Record<string, ProjectMedia> = {
   "La Maison Cadran": {
     categories: [{ icon: ICON.brand, label: "Brand Design" }],
     blocks: [
-      { presentation: "logos", title: "Concept & identité", titleEn: "Concept & identity", grid: 3, mobileGrid: 1, images: ["logo-brun", "logo-olive", "monogramme"].map((n) => `/maison-cadran/${n}.webp`) },
-      { title: "Pochettes", titleEn: "Pouches", grid: 2, mobileGrid: 1, images: ["pochette-olive-1", "pochette-creme-2", "pochette-olive-2", "pochette-creme-1"].map((n) => `/maison-cadran/${n}.webp`) },
+      { presentation: "logos", title: "Concept & identité", titleEn: "Concept & identity", grid: 3, mobileGrid: 1, images: ["logo-brun", "logo-creme-sur-olive", "logo-olive-sur-creme"].map((n) => `/maison-cadran/${n}.webp`) },
+      { title: "Pochettes", titleEn: "Pouches", grid: 2, mobileGrid: 1, images: ["pochette-olive-1", "pochette-creme-2"].map((n) => `/maison-cadran/${n}.webp`) },
       { title: "Sacs, textile & papeterie", titleEn: "Bags, apparel & stationery", grid: 2, mobileGrid: 1, images: ["sac-olive", "sac-creme", "t-shirts", "cartes"].map((n) => `/maison-cadran/${n}.webp`) },
       { title: "Campagne", titleEn: "Campaign", grid: 2, mobileGrid: 1, images: ["campagne", "robe-sac", "mains-sac", "chaise-sac"].map((n) => `/maison-cadran/${n}.webp`) },
     ],
