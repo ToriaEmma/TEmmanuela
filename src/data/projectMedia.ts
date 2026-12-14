@@ -89,7 +89,7 @@ export const projectMedia: Record<string, ProjectMedia> = {
   Miette: {
     categories: [{ icon: ICON.brand, label: "Brand Design" }],
     blocks: [
-      { presentation: "compact-logos", title: "Concept & identité", titleEn: "Concept & identity", grid: 2, mobileGrid: 1, images: ["logo-creme", "logo-rouge"].map((n) => `/miette/${n}.webp`) },
+      { presentation: "logos", title: "Concept & identité", titleEn: "Concept & identity", grid: 3, mobileGrid: 1, images: ["logo-creme", "logo-rouge", "logo-noir-blanc"].map((n) => `/miette/${n}.webp`) },
       { title: "Sacs", titleEn: "Bags", grid: 2, mobileGrid: 1, images: ["sac-1", "sac-2", "sac-3", "sac-4"].map((n) => `/miette/${n}.webp`) },
       { title: "Boîtes & sac porté", titleEn: "Boxes & bag in use", grid: 3, mobileGrid: 1, images: ["boite-creme", "boite-rouge", "sac-porte"].map((n) => `/miette/${n}.webp`) },
     ],
