@@ -33,5 +33,23 @@
         }
       ]
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/reveil",
+      "schedule": "10 5 * * *"
+    },
+    {
+      "path": "/api/reveil",
+      "schedule": "20 11 * * *"
+    },
+    {
+      "path": "/api/reveil",
+      "schedule": "30 17 * * *"
+    },
+    {
+      "path": "/api/reveil",
+      "schedule": "40 22 * * *"
+    }
   ]
 }
