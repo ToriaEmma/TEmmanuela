@@ -7,7 +7,7 @@ import { warmUpSite } from "./utils/warmUpSite";
 // poids dans le bundle de l'accueil, d'ou la lenteur a l'ouverture.
 const AboutPage = lazy(() => import("./components/AboutPage"));
 const VibeCheckPage = lazy(() => import("./components/VibeCheckPage"));
-// Prechargee pendant le loader quand on arrive directement sur /projects
+// Prechargee des l'ouverture quand on arrive directement sur /projects
 // (lien partage vers un projet) : voir warmUpSite.
 const loadProjectsPage = () => import("./components/ProjectsPage");
 const ProjectsPage = lazy(loadProjectsPage);
@@ -17,16 +17,17 @@ const VintageProject = lazy(() => import("./components/VintageProject"));
 const DogsProject = lazy(() => import("./components/DogsProject"));
 const CatsProject = lazy(() => import("./components/CatsProject"));
 const ProjectShowcase = lazy(() => import("./components/ProjectShowcase"));
-// L'accueil aussi : il n'apparait qu'a la fin du loader. Sorti du bundle
-// initial, la premiere image du loader n'attend plus son telechargement ni son
-// parsing ; warmUpSite le precharge pendant l'animation.
+// L'accueil aussi : les autres pages n'ont pas a telecharger son code.
 const loadHomePage = () => import("./components/HomePage");
 const HomePage = lazy(loadHomePage);
 
 import PinkCursor from "./components/PinkCursor";
-import SiteLoader from "./components/SiteLoader";
 import InteractionSounds from "./components/InteractionSounds";
 
+
+// Des l'ouverture, sans attendre le premier rendu : code de la page demandee et
+// visuels du hero.
+warmUpSite(window.location.pathname === "/" ? loadHomePage : window.location.pathname === "/projects" ? loadProjectsPage : undefined);
 
 function PageContent() {
   if (window.location.pathname === "/shella") return <SvgProjectPage compactScreens year="2026" title="Shella" description="Une application de couture sur mesure : suivre sa commande étape par étape, échanger avec l’atelier et régler en mobile money." descriptionEn="A made-to-measure tailoring app: follow your order step by step, talk to the workshop and pay with mobile money." images={["/shella/8.webp", "/shella/9.webp", "/shella/10.webp", "/shella/13.webp", "/shella/14.webp", "/shella/11.webp", "/shella/1.webp", "/shella/12.webp", "/shella/7.webp", "/shella/3.webp", "/shella/2.webp", "/shella/4.webp", "/shella/5.webp", "/shella/6.webp"]} />;
@@ -143,20 +144,6 @@ function PageContent() {
 }
 
 function App() {
-  // Le loader couvre l'ecran le temps de sa timeline (compteur 000 -> 100 puis
-  // ouverture du rideau), puis se retire.
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIsLoading(false), 5600);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  // Pendant l'animation du loader : code de l'accueil et visuels du hero.
-  useEffect(() => {
-    const path = window.location.pathname;
-    return warmUpSite(path === "/" ? loadHomePage : path === "/projects" ? loadProjectsPage : undefined);
-  }, []);
   const [, setLocationKey] = useState(() => `${window.location.pathname}${window.location.search}${window.location.hash}`);
 
   useEffect(() => {
@@ -166,28 +153,27 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (isLoading || !window.location.hash) return;
-    const timer = window.setTimeout(() => {
-      document.querySelector(window.location.hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!window.location.hash) return;
+    // La page arrive une fraction de seconde apres : on attend que sa section existe.
+    const debut = Date.now();
+    const timer = window.setInterval(() => {
+      const section = document.querySelector(window.location.hash);
+      if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (section || Date.now() - debut > 6000) window.clearInterval(timer);
     }, 150);
-    return () => window.clearTimeout(timer);
-  }, [isLoading]);
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
     <>
       <PinkCursor />
       <InteractionSounds />
-      {/* Le site ne se monte qu'une fois le loader termine : sinon Three.js,
-          Locomotive et toutes les images se chargent PENDANT l'animation et la
-          font tomber a quelques images par seconde. */}
-      {/* Fallback noir plein ecran : les pages chargees a la demande arrivent
-          en une fraction de seconde, on evite juste le flash blanc. */}
-      {!isLoading && (
-        <Suspense fallback={<div className="fixed inset-0 bg-black" />}>
-          <PageContent />
-        </Suspense>
-      )}
-      {isLoading && <SiteLoader />}
+      {/* Fond uni plein ecran : les pages chargees a la demande arrivent en une
+          fraction de seconde, on evite juste le flash blanc. Sur l'accueil,
+          c'est deja le bleu du ciel. */}
+      <Suspense fallback={<div className={`fixed inset-0 ${window.location.pathname === "/" ? "bg-[#335a96]" : "bg-black"}`} />}>
+        <PageContent />
+      </Suspense>
     </>
   );
 }

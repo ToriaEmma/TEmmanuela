@@ -8,10 +8,8 @@ import ServiceCards from "./ServiceCards.tsx";
 import Footer from "./Footer.tsx";
 import MobileSiteMenu from "./MobileSiteMenu";
 
-// L'accueil vit dans son propre chunk : il n'est pas affiche avant la fin du
-// loader, donc inutile de le faire telecharger et parser AVANT la premiere
-// image du loader. App le precharge pendant l'animation (voir warmUpSite), il
-// est donc pret quand le rideau s'ouvre.
+// L'accueil vit dans son propre chunk : App le demande des l'ouverture (voir
+// warmUpSite), les autres pages n'ont pas a le telecharger.
 const HomePage = () => (
   <SmoothScrollProvider>
     <NavBar />

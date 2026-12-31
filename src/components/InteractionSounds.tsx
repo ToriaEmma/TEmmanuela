@@ -5,9 +5,9 @@ import { navigateTo } from "../utils/navigation";
 const InteractionSounds = () => {
   useEffect(() => {
     // Les 18 lecteurs audio (3 sons x pools de 5, chacun en preload "auto")
-    // partaient au demarrage, en pleine animation du loader : plusieurs
+    // partaient au demarrage, avec les visuels de la page : plusieurs
     // centaines de Ko sur le reseau avant meme la premiere image. Ils ne
-    // servent qu'au premier clic, on les cree donc juste apres le loader --
+    // servent qu'au premier clic, on les cree donc un peu plus tard --
     // ou au premier contact si l'utilisateur touche l'ecran avant.
     type Pools = { link: HTMLAudioElement[]; card: HTMLAudioElement[]; click: HTMLAudioElement[] };
     let pools: Pools | null = null;
@@ -40,7 +40,7 @@ const InteractionSounds = () => {
       };
       return pools;
     };
-    // 6 s : le loader en dure 5,6.
+    // 6 s : le temps que la page soit affichee.
     const poolsTimer = window.setTimeout(ensurePools, 6000);
     const playPool = (pool: HTMLAudioElement[], index: number) => {
       const sound = pool[index % pool.length];

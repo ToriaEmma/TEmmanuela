@@ -1,5 +1,5 @@
 import gsap from "gsap";
-import { useEffect, useRef, useState, lazy, Suspense } from "react";
+import { useEffect, useRef, lazy, Suspense } from "react";
 import Button from "./Button";
 import { TiLocation } from "react-icons/ti";
 import { ScrollTrigger } from "gsap/all";
@@ -10,7 +10,6 @@ const Flower3D = lazy(() => import("./Flower3D"));
 import { LocalizedText } from "./LanguageToggle";
 gsap.registerPlugin(ScrollTrigger);
 const Hero = () => {
-  const [isLoading, setIsLoading] = useState(true);
   const heroRef = useRef<HTMLDivElement | null>(null);
 
   // Fond unique du hero : plus de rotation au clic, donc plus de cible cliquable
@@ -18,12 +17,6 @@ const Hero = () => {
   // WebP sans perte : memes pixels que l'ancien title3.png, 35 % plus leger.
   const heroImage = "/title3.webp";
 
-  useEffect(() => {
-    // Never leave mobile visitors trapped behind the hero loader when an
-    // optional image is slow or rejected by Safari/the CDN.
-    const fallback = window.setTimeout(() => setIsLoading(false), 4500);
-    return () => window.clearTimeout(fallback);
-  }, []);
   useEffect(() => {
     // Le hero reste un bloc rectangulaire net, identique sur mobile et desktop :
     // plus de decoupe en polygone ni d'arrondi animes au scroll, pour qu'il soit
@@ -35,16 +28,8 @@ const Hero = () => {
   }, []);
   return (
     <div ref={heroRef} className="hero relative h-[120svh] w-screen overflow-x-hidden md:h-[185dvh]">
-      {isLoading && (
-        <div className="flex-center absolute z-[100] h-[120svh] w-screen overflow-hidden bg-violet-50 md:h-[185dvh]">
-          <div className="three-body">
-            <div className="three-body__dot"></div>
-            <div className="three-body__dot"></div>
-            <div className="three-body__dot"></div>
-          </div>
-        </div>
-      )}
-      <div id="video-frame" className="relative z-10 h-[120svh] w-screen overflow-hidden bg-blue-75 md:h-[185dvh]">
+      {/* Le bleu du ciel est pose d'office : l'image vient dessus, sans ecran d'attente. */}
+      <div id="video-frame" className="relative z-10 h-[120svh] w-screen overflow-hidden bg-[#4a6fae] md:h-[185dvh]">
         {" "}
         <div className=" video-container">
           <img
@@ -55,8 +40,6 @@ const Hero = () => {
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            onLoad={() => setIsLoading(false)}
-            onError={() => setIsLoading(false)}
           />
 
         </div>
@@ -92,24 +75,32 @@ const Hero = () => {
         <div className="pointer-events-none absolute inset-x-0 top-[30%] z-[34] mx-auto flex w-[90%] -translate-y-1/2 flex-col md:top-[26%]">
           <img
             src="/oval_mobile_top.svg"
+            width={342}
+            height={158}
             alt=""
             aria-hidden="true"
             className="block w-full select-none md:hidden"
           />
           <img
             src="/oval_desktop_top.svg"
+            width={1827}
+            height={361}
             alt=""
             aria-hidden="true"
             className="hidden w-full select-none md:block"
           />
           <img
             src="/oval_mobile_bot.svg"
+            width={342}
+            height={157}
             alt=""
             aria-hidden="true"
             className="-mt-px block w-full select-none opacity-0 md:hidden"
           />
           <img
             src="/oval_desktop_bot.svg"
+            width={1827}
+            height={361}
             alt=""
             aria-hidden="true"
             className="-mt-px hidden w-full select-none opacity-0 md:block"
@@ -149,24 +140,32 @@ const Hero = () => {
         <div className="pointer-events-none absolute inset-x-0 top-[30%] z-40 mx-auto flex w-[90%] -translate-y-1/2 flex-col md:top-[26%]">
           <img
             src="/oval_mobile_top.svg"
+            width={342}
+            height={158}
             alt=""
             aria-hidden="true"
             className="block w-full select-none opacity-0 md:hidden"
           />
           <img
             src="/oval_desktop_top.svg"
+            width={1827}
+            height={361}
             alt=""
             aria-hidden="true"
             className="hidden w-full select-none opacity-0 md:block"
           />
           <img
             src="/oval_mobile_bot.svg"
+            width={342}
+            height={157}
             alt=""
             aria-hidden="true"
             className="-mt-px block w-full select-none md:hidden"
           />
           <img
             src="/oval_desktop_bot.svg"
+            width={1827}
+            height={361}
             alt=""
             aria-hidden="true"
             className="-mt-px hidden w-full select-none md:block"
