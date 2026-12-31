@@ -11,6 +11,10 @@ const InteractionSounds = () => {
     // ou au premier contact si l'utilisateur touche l'ecran avant.
     type Pools = { link: HTMLAudioElement[]; card: HTMLAudioElement[]; click: HTMLAudioElement[] };
     let pools: Pools | null = null;
+    // Quel lecteur jouer au prochain son : on tourne, pour que deux clics rapprochés s'entendent tous les deux.
+    let linkPoolIndex = 0;
+    let cardPoolIndex = 0;
+    let clickPoolIndex = 0;
     const ensurePools = (): Pools => {
       if (pools) return pools;
       const linkSound = new Audio("/passe.mp3");
